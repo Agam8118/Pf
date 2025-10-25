@@ -25,7 +25,6 @@
             padding: 0 1rem;
         }
 
-        /* Navigation */
         nav {
             position: fixed;
             top: 0;
@@ -81,7 +80,6 @@
             cursor: pointer;
         }
 
-        /* Hero Section */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -180,7 +178,6 @@
             transform: translateY(-2px);
         }
 
-        /* Section Styles */
         section {
             padding: 5rem 1rem;
             position: relative;
@@ -210,7 +207,6 @@
             transform: translateY(-5px);
         }
 
-        /* Skills Section */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -249,7 +245,21 @@
             height: 100%;
             background: linear-gradient(to right, #22d3ee, #3b82f6);
             border-radius: 9999px;
-            transition: width 1s ease-out;
+            width: 0;
+            transition: width 1.5s ease-out;
+        }
+
+        .progress-fill.animate {
+            animation: fillBar 1.5s ease-out forwards;
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0;
+            }
+            to {
+                width: var(--target-width);
+            }
         }
 
         .skill-tags {
@@ -268,7 +278,6 @@
             font-size: 0.875rem;
         }
 
-        /* Projects Grid */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -318,7 +327,6 @@
             border: 1px solid #374151;
         }
 
-        /* Contact Section */
         .contact-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -367,7 +375,6 @@
             font-weight: 600;
         }
 
-        /* Education Section */
         .education-icon {
             padding: 0.75rem;
             background: rgba(34, 211, 238, 0.1);
@@ -406,7 +413,6 @@
             color: #d1d5db;
         }
 
-        /* Certifications */
         .cert-list {
             display: flex;
             flex-direction: column;
@@ -448,7 +454,6 @@
             white-space: nowrap;
         }
 
-        /* Footer */
         footer {
             padding: 2rem 1rem;
             border-top: 1px solid #374151;
@@ -476,31 +481,6 @@
             transform: scale(1.2);
         }
 
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .mobile-menu {
-                display: block;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .section-title {
-                font-size: 2rem;
-            }
-        }
-
-        /* Smooth scroll */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Icon styles */
         .icon {
             width: 24px;
             height: 24px;
@@ -517,10 +497,257 @@
         .icon-cyan {
             color: #22d3ee;
         }
+
+        /* Blog styles */
+        .blogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .blog-card {
+            background: rgba(17, 24, 39, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid #374151;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            border-color: rgba(34, 211, 238, 0.5);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(34, 211, 238, 0.1);
+        }
+
+        .blog-title {
+            font-size: 1.5rem;
+            color: #22d3ee;
+            margin-bottom: 1rem;
+        }
+
+        .blog-description {
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .blog-meta {
+            color: #6b7280;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-read-more {
+            padding: 0.75rem 1.5rem;
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid #374151;
+            color: white;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-read-more:hover {
+            background: rgba(31, 41, 55, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1a2e 50%, #000000 100%);
+            margin: 3% auto;
+            padding: 3rem;
+            border-radius: 1rem;
+            max-width: 1000px;
+            position: relative;
+            color: #f3f4f6;
+            line-height: 1.8;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #22d3ee;
+        }
+
+        .modal h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #22d3ee, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .modal h2 {
+            color: #22d3ee;
+            font-size: 2rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal h3 {
+            color: #3b82f6;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal p, .modal ul, .modal ol {
+            color: #d1d5db;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal ul, .modal ol {
+            margin-left: 2rem;
+        }
+
+        .modal li {
+            margin-bottom: 0.5rem;
+        }
+
+        .modal code {
+            background: rgba(31, 41, 55, 0.7);
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            color: #22d3ee;
+            font-family: monospace;
+        }
+
+        .modal pre {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid #374151;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .modal strong {
+            color: #22d3ee;
+        }
+
+        .modal a {
+            color: #3b82f6;
+            text-decoration: underline;
+        }
+
+        .modal a:hover {
+            color: #22d3ee;
+        }
+
+        .highlight-box {
+            background: rgba(17, 24, 39, 0.7);
+            border: 1px solid #374151;
+            border-left: 4px solid #22d3ee;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            display: block;
+        }
+
+        .table thead, .table tbody, .table tr {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .table th, .table td {
+            border: 1px solid #374151;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        .table th {
+            background: rgba(34, 211, 238, 0.1);
+            color: #22d3ee;
+            font-weight: 600;
+        }
+
+        .image-placeholder {
+            background: rgba(31, 41, 55, 0.5);
+            border: 2px dashed #374151;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            margin: 2rem 0;
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .modal-content {
+                padding: 2rem 1.5rem;
+                margin: 5% 1rem;
+            }
+
+            .modal h1 {
+                font-size: 1.75rem;
+            }
+
+            .modal h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
     </style>
 </head>
 <body>
-    <!-- Navigation -->
     <nav>
         <div class="nav-content">
             <div class="logo">Agampreet Singh</div>
@@ -530,6 +757,7 @@
                 <li><a href="#education">Education</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#blogs">Blogs</a></li>
                 <li><a href="#certifications">Certifications</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -539,13 +767,12 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-bg"></div>
         <div class="hero-content">
             <div class="avatar">AS</div>
             <h1>Robotics & AI Engineer</h1>
-            <p>B.Tech Student at Thapar Institute | CGPA 8.16</p>
+            <p>B.Tech Student at Thapar Institute | CGPA 8.27</p>
             <p class="subtitle">Specializing in intelligent systems, UAVs, and machine learning</p>
             <div class="btn-group">
                 <a href="#projects" class="btn btn-primary">
@@ -560,13 +787,12 @@
         </div>
     </section>
 
-    <!-- About Section -->
     <section id="about">
         <div class="container">
             <h2 class="section-title">Professional Summary</h2>
             <div class="card">
                 <p style="font-size: 1.125rem; color: #d1d5db; line-height: 1.8; margin-bottom: 1.5rem;">
-                    Results-oriented B.Tech student specializing in Robotics and AI with a CGPA of 8.16, demonstrating a strong academic foundation while actively participating in extracurricular projects. Proven leadership in team-based initiatives, consistently achieving top marks from faculty.
+                    Results-oriented B.Tech student specializing in Robotics and AI with a CGPA of 8.27, demonstrating a strong academic foundation while actively participating in extracurricular projects. Proven leadership in team-based initiatives, consistently achieving top marks from faculty.
                 </p>
                 <p style="font-size: 1.125rem; color: #d1d5db; line-height: 1.8; margin-bottom: 1.5rem;">
                     Active member of the Society of Intelligent Systems, working on UAVs and USVs. Currently enrolled in the Agnirva Space Internship Program (ISRO) and START Program by IIRS, gaining hands-on experience in cutting-edge space and robotics technology.
@@ -578,212 +804,7 @@
             <div style="text-align: center; margin-top: 2rem;">
                 <p style="color: #9ca3af; margin-bottom: 1rem;">Feel free to reach out for collaborations, opportunities, or just to connect!</p>
                 <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: center;">
-                    <a href="tel:+916280407694" class="contact-item">
-                        <div class="contact-icon">
-                            <i data-lucide="phone" class="icon icon-cyan"></i>
-                        </div>
-                        <div class="contact-info">
-                            <p class="contact-label">Phone</p>
-                            <p class="contact-value">+91-6280407694</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p class="footer-text">© 2025 Agampreet Singh. All rights reserved.</p>
-            <div class="social-links">
-                <a href="https://github.com/Agam8118" target="_blank" class="social-link">
-                    <i data-lucide="github" class="icon"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/agampreetsingh" target="_blank" class="social-link">
-                    <i data-lucide="linkedin" class="icon"></i>
-                </a>
-                <a href="mailto:agampreetsingh005@gmail.com" class="social-link">
-                    <i data-lucide="mail" class="icon"></i>
-                </a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Initialize Lucide icons
-        lucide.createIcons();
-
-        // Skills data
-        const skills = {
-            languages: [
-                { name: 'Python', level: 85 },
-                { name: 'C++', level: 80 },
-                { name: 'C', level: 75 }
-            ],
-            frameworks: [
-                { name: 'Pandas', level: 80 },
-                { name: 'NumPy', level: 80 },
-                { name: 'Scikit-Learn', level: 75 },
-                { name: 'Matplotlib', level: 75 }
-            ],
-            software: [
-                { name: 'MATLAB', level: 85 },
-                { name: 'Creo', level: 80 },
-                { name: 'Blender', level: 70 },
-                { name: 'Unity', level: 65 }
-            ],
-            platforms: [
-                { name: 'Jupyter Notebook', level: 85 },
-                { name: 'VS Code', level: 90 },
-                { name: 'PyCharm', level: 80 },
-                { name: 'Google Colab', level: 85 }
-            ]
-        };
-
-        // Render skills
-        function renderSkills(containerId, skillsArray) {
-            const container = document.getElementById(containerId);
-            skillsArray.forEach((skill, index) => {
-                const skillItem = document.createElement('div');
-                skillItem.className = 'skill-item';
-                skillItem.innerHTML = `
-                    <div class="skill-header">
-                        <span class="skill-name">${skill.name}</span>
-                        <span class="skill-level">${skill.level}%</span>
-                    </div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: 0%" data-width="${skill.level}"></div>
-                    </div>
-                `;
-                container.appendChild(skillItem);
-            });
-        }
-
-        renderSkills('languages-skills', skills.languages);
-        renderSkills('frameworks-skills', skills.frameworks);
-        renderSkills('software-skills', skills.software);
-        renderSkills('platforms-skills', skills.platforms);
-
-        // Animate progress bars on scroll
-        const observerOptions = {
-            threshold: 0.5
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const progressBars = entry.target.querySelectorAll('.progress-fill');
-                    progressBars.forEach(bar => {
-                        const width = bar.getAttribute('data-width');
-                        setTimeout(() => {
-                            bar.style.width = width + '%';
-                        }, 100);
-                    });
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.card').forEach(card => {
-            observer.observe(card);
-        });
-
-        // Active section tracking
-        window.addEventListener('scroll', () => {
-            const sections = ['home', 'about', 'education', 'skills', 'projects', 'certifications', 'contact'];
-            const navLinks = document.querySelectorAll('.nav-links a');
-            
-            let current = '';
-            sections.forEach(section => {
-                const element = document.getElementById(section);
-                if (element) {
-                    const rect = element.getBoundingClientRect();
-                    if (rect.top <= 100 && rect.bottom >= 100) {
-                        current = section;
-                    }
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.style.color = '#9ca3af';
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.style.color = '#22d3ee';
-                }
-            });
-        });
-
-        // Smooth scroll for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Mobile menu toggle
-        function toggleMenu() {
-            const navLinks = document.querySelector('.nav-links');
-            if (navLinks.style.display === 'flex') {
-                navLinks.style.display = 'none';
-            } else {
-                navLinks.style.display = 'flex';
-                navLinks.style.flexDirection = 'column';
-                navLinks.style.position = 'absolute';
-                navLinks.style.top = '100%';
-                navLinks.style.left = '0';
-                navLinks.style.right = '0';
-                navLinks.style.background = '#111827';
-                navLinks.style.padding = '1rem';
-                navLinks.style.borderTop = '1px solid #374151';
-            }
-        }
-
-        // Parallax effect for hero section
-        window.addEventListener('scroll', () => {
-            const hero = document.querySelector('.hero-content');
-            const scrolled = window.pageYOffset;
-            if (hero && scrolled < window.innerHeight) {
-                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
-                hero.style.opacity = 1 - (scrolled / 500);
-            }
-        });
-
-        // Add hover animations to cards
-        document.querySelectorAll('.card, .project-card, .cert-item, .contact-item').forEach(card => {
-            card.addEventListener('mouseenter', function() {
-                this.style.transform = 'translateY(-5px)';
-            });
-            card.addEventListener('mouseleave', function() {
-                this.style.transform = 'translateY(0)';
-            });
-        });
-
-        // Add entrance animations
-        const animateOnScroll = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.card, .project-card, .cert-item').forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            animateOnScroll.observe(el);
-        });
-    </script>
-</body>
-</html>="mailto:agampreetsingh005@gmail.com" style="color: #22d3ee; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                    <a href="mailto:agampreetsingh005@gmail.com" style="color: #22d3ee; text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
                         <i data-lucide="mail" class="icon-sm"></i>
                         agampreetsingh005@gmail.com
                     </a>
@@ -795,7 +816,6 @@
         </div>
     </section>
 
-    <!-- Education Section -->
     <section id="education" style="background: rgba(10, 14, 26, 0.5);">
         <div class="container" style="max-width: 1000px;">
             <h2 class="section-title">Education</h2>
@@ -805,7 +825,7 @@
                 </div>
                 <h3 class="education-title">B.Tech: Robotics and AI</h3>
                 <p class="education-subtitle">Thapar Institute of Engineering and Technology</p>
-                <p class="education-meta">2023 – Present | CGPA: 8.16</p>
+                <p class="education-meta">2023 - Present | CGPA: 8.27</p>
                 
                 <div class="education-points">
                     <div class="education-point">
@@ -833,70 +853,207 @@
         </div>
     </section>
 
-    <!-- Skills Section -->
     <section id="skills">
         <div class="container">
             <h2 class="section-title">Technical Skills</h2>
             <div class="skills-grid">
-                <!-- Programming Languages -->
                 <div class="card">
                     <h3 style="font-size: 1.5rem; color: #22d3ee; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
                         <i data-lucide="code" class="icon"></i>
                         Programming Languages
                     </h3>
-                    <div id="languages-skills"></div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-level">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">C++</span>
+                            <span class="skill-level">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">C</span>
+                            <span class="skill-level">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Frameworks -->
                 <div class="card">
                     <h3 style="font-size: 1.5rem; color: #22d3ee; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
                         <i data-lucide="box" class="icon"></i>
                         Frameworks & Libraries
                     </h3>
-                    <div id="frameworks-skills"></div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Pandas</span>
+                            <span class="skill-level">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">NumPy</span>
+                            <span class="skill-level">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Scikit-Learn</span>
+                            <span class="skill-level">80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Matplotlib</span>
+                            <span class="skill-level">80%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Software -->
                 <div class="card">
                     <h3 style="font-size: 1.5rem; color: #22d3ee; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
                         <i data-lucide="cpu" class="icon"></i>
                         Software & Tools
                     </h3>
-                    <div id="software-skills"></div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Creo</span>
+                            <span class="skill-level">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">MATLAB</span>
+                            <span class="skill-level">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Blender</span>
+                            <span class="skill-level">70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Unity</span>
+                            <span class="skill-level">70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%"></div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Platforms -->
                 <div class="card">
                     <h3 style="font-size: 1.5rem; color: #22d3ee; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
                         <i data-lucide="zap" class="icon"></i>
                         Development Platforms
                     </h3>
-                    <div id="platforms-skills"></div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Jupyter Notebook</span>
+                            <span class="skill-level">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Visual Studio Code</span>
+                            <span class="skill-level">90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">PyCharm</span>
+                            <span class="skill-level">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Google Colab</span>
+                            <span class="skill-level">85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Other Skills -->
             <div class="card" style="margin-top: 2rem;">
-                <h3 style="font-size: 1.5rem; color: #22d3ee; margin-bottom: 1rem;">Other Skills & Tools</h3>
+                <h3 style="font-size: 1.5rem; color: #22d3ee; margin-bottom: 1rem;">Other Skills</h3>
                 <div class="skill-tags">
-                    <span class="skill-tag">FluidSim</span>
-                    <span class="skill-tag">MultiSim</span>
                     <span class="skill-tag">Fast Learner</span>
-                    <span class="skill-tag">Active Listening</span>
                     <span class="skill-tag">Positive Attitude</span>
+                    <span class="skill-tag">Active Listening</span>
                     <span class="skill-tag">Team Leadership</span>
                     <span class="skill-tag">Time Management</span>
                     <span class="skill-tag">Problem Solving</span>
+                    <span class="skill-tag">FluidSim</span>
+                    <span class="skill-tag">MultiSim</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
     <section id="projects" style="background: rgba(10, 14, 26, 0.5);">
         <div class="container">
             <h2 class="section-title">Projects & Experience</h2>
             <div class="projects-grid">
+                <div class="project-card">
+                    <h3 class="project-title">Superstore Sales Performance Analysis</h3>
+                    <p class="project-description">Analyzed sales, profit, and discount patterns from the Sample Superstore dataset to uncover business insights, optimize strategies, and improve profitability using data analytics and visualization.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Matplotlib</span>
+                        <span class="tech-tag">Seaborn</span>
+                        <span class="tech-tag">Plotly</span>
+                        <span class="tech-tag">Data Analytics</span>
+                    </div>
+                </div>
+
                 <div class="project-card">
                     <h3 class="project-title">Robotic Arm</h3>
                     <p class="project-description">Designed and implemented a robotic arm as part of ELC activities, demonstrating mechanical design and control systems</p>
@@ -940,8 +1097,24 @@
         </div>
     </section>
 
-    <!-- Certifications Section -->
-    <section id="certifications">
+    <section id="blogs">
+        <div class="container">
+            <h2 class="section-title">Blogs</h2>
+            <div class="blogs-grid">
+                <div class="blog-card" onclick="openModal()">
+                    <h3 class="blog-title">🧾 Superstore Sales Performance Analysis</h3>
+                    <p class="blog-description">Dive into my data analytics project where I analyzed the Sample Superstore dataset to uncover sales insights, optimize profits, and drive business decisions using Python and visualization tools.</p>
+                    <p class="blog-meta">Published October 2024 | Data Analytics | Python</p>
+                    <a href="#" class="btn-read-more" onclick="event.stopPropagation(); openModal();">
+                        Read More
+                        <i data-lucide="arrow-right" class="icon-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" style="background: rgba(10, 14, 26, 0.5);">
         <div class="container" style="max-width: 1000px;">
             <h2 class="section-title">Certifications & Courses</h2>
             <div class="cert-list">
@@ -980,8 +1153,7 @@
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" style="background: rgba(10, 14, 26, 0.5);">
+    <section id="contact">
         <div class="container" style="max-width: 800px;">
             <h2 class="section-title">Get In Touch</h2>
             <div class="card">
@@ -1020,4 +1192,377 @@
                         </div>
                     </a>
 
-                    <a href
+                    <a href="tel:+916280407694" class="contact-item">
+                        <div class="contact-icon">
+                            <i data-lucide="phone" class="icon icon-cyan"></i>
+                        </div>
+                        <div class="contact-info">
+                            <p class="contact-label">Phone</p>
+                            <p class="contact-value">+91-6280407694</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text">© 2025 Agampreet Singh. All rights reserved.</p>
+            <div class="social-links">
+                <a href="https://github.com/Agam8118" target="_blank" class="social-link">
+                    <i data-lucide="github" class="icon"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/agampreetsingh" target="_blank" class="social-link">
+                    <i data-lucide="linkedin" class="icon"></i>
+                </a>
+                <a href="mailto:agampreetsingh005@gmail.com" class="social-link">
+                    <i data-lucide="mail" class="icon"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Full Blog Post -->
+    <div id="blog-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <header class="blog-header">
+                <h1>🧾 Superstore Sales Performance Analysis: Unlocking Business Insights Through Data</h1>
+                <p class="blog-meta">By Agampreet Singh | Published October 2024 | Robotics & AI Engineer</p>
+            </header>
+            <article class="blog-content">
+                <p>Welcome to my latest project! As a B.Tech student in Robotics and AI, I'm passionate about applying data-driven approaches to real-world problems. In this blog, I'll walk you through my <strong>Superstore Sales Performance Analysis</strong>, where I dove into the Sample Superstore dataset to uncover actionable insights. This isn't just about crunching numbers—it's about simulating how data professionals can transform business operations.</p>
+
+                <h2>📘 Overview: Why This Project Matters</h2>
+                <p>Retail businesses like superstores generate massive amounts of data daily. But without analysis, this data is just noise. My goal was to analyze sales, profit, and discount patterns to reveal hidden opportunities for improving performance, marketing, and logistics.</p>
+                <p>By the end, I aimed to demonstrate <strong>real-world data analytics skills</strong>, from cleaning messy data to crafting compelling visualizations and stories. Think of this as a blueprint for how AI and data can drive smarter decisions in robotics, supply chains, or even autonomous retail systems.</p>
+
+                <h2>🧰 Tools & Technologies: My Data Arsenal</h2>
+                <ul>
+                    <li><strong>Language:</strong> Python – The backbone for scripting and analysis.</li>
+                    <li><strong>Libraries:</strong> Pandas for data manipulation, Matplotlib and Seaborn for static plots, Plotly for interactive visualizations.</li>
+                    <li><strong>Dataset:</strong> Sample Superstore (freely available on Kaggle or Tableau Public).</li>
+                    <li><strong>IDE:</strong> Jupyter Notebook for experimentation, VS Code for coding.</li>
+                </ul>
+                <p>These tools let me handle everything from data wrangling to storytelling, making the process efficient and reproducible.</p>
+
+                <h2>⚙️ Workflow: From Raw Data to Insights</h2>
+                <div class="highlight-box">
+                    <p><strong>Here's a high-level view of my process:</strong></p>
+                    <ol>
+                        <li>Data Import → Load the dataset</li>
+                        <li>Data Cleaning → Remove duplicates and handle missing values</li>
+                        <li>Feature Engineering → Create derived features</li>
+                        <li>Exploratory Data Analysis → Discover patterns</li>
+                        <li>Visualization → Create compelling charts</li>
+                        <li>Insight Reporting & Storytelling → Present findings</li>
+                    </ol>
+                </div>
+                <p>This structured approach ensured I didn't miss key steps, turning raw data into a polished report.</p>
+
+                <h2>🧹 Data Cleaning: Laying the Foundation</h2>
+                <p>Real data is messy—duplicates, missing values, and inconsistent formats are common. I started by:</p>
+                <ul>
+                    <li>Removing duplicates and null entries to ensure accuracy.</li>
+                    <li>Converting <code>Order Date</code> and <code>Ship Date</code> to datetime for time-based analysis.</li>
+                    <li>Adding derived features like <code>Order Month</code>, <code>Order Year</code>, <code>Profit Margin (%)</code>, and <code>Delivery Days</code>.</li>
+                </ul>
+                <p>The cleaned dataset was exported as <code>SalesPerformance_Cleaned.csv</code>, ready for deeper exploration.</p>
+
+                <h2>📊 Exploratory Analysis: The Numbers Tell a Story</h2>
+                <p>With clean data, I explored key metrics. Here's what stood out:</p>
+
+                <h3>1️⃣ Sales & Profit Overview</h3>
+                <ul>
+                    <li><strong>Total Sales:</strong> $2.3M</li>
+                    <li><strong>Total Profit:</strong> $286K</li>
+                    <li><strong>Average Profit Margin:</strong> 12.4%</li>
+                </ul>
+                <div class="image-placeholder">📊 Visualization: Bar chart of total sales and profit by category</div>
+
+                <h3>2️⃣ Regional Performance</h3>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Region</th>
+                            <th>Sales ($)</th>
+                            <th>Profit ($)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>West</td>
+                            <td>Highest</td>
+                            <td>Highest</td>
+                        </tr>
+                        <tr>
+                            <td>South</td>
+                            <td>Moderate</td>
+                            <td>Lowest</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p><strong>🔹 Insight:</strong> The South region needs pricing or logistics tweaks to boost profits.</p>
+
+                <h3>3️⃣ Category & Sub-Category Performance</h3>
+                <ul>
+                    <li><strong>Top Categories:</strong> Office Supplies, Technology</li>
+                    <li><strong>Low Margin:</strong> Furniture</li>
+                    <li><strong>Most Profitable Sub-Categories:</strong> Phones, Binders</li>
+                    <li><strong>Least Profitable:</strong> Tables, Bookcases</li>
+                </ul>
+                <div class="image-placeholder">📊 Visualization: Pie chart of category performance distribution</div>
+
+                <h3>4️⃣ Discount Impact</h3>
+                <p>Discounts over 40% led to sharp profit drops. There's a clear negative correlation—higher discounts mean lower margins.</p>
+                <div class="image-placeholder">📊 Visualization: Scatter plot of discount vs. profit margin</div>
+
+                <h3>5️⃣ Time Trends</h3>
+                <p>Sales peaked in November–December (holidays) and dipped in February–March. This highlights seasonal patterns.</p>
+                <div class="image-placeholder">📊 Visualization: Line chart of monthly sales trends over time</div>
+
+                <h3>6️⃣ Shipping Performance</h3>
+                <ul>
+                    <li><strong>Standard Class:</strong> 4–5 days average.</li>
+                    <li><strong>Same Day:</strong> Under 1 day.</li>
+                </ul>
+                <p>Faster shipping correlates with better customer satisfaction—logistics optimization is key.</p>
+
+                <h2>💡 Key Insights Summary</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Observation</th>
+                            <th>Business Impact</th>
+                            <th>Recommendation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Discounts > 40% cause losses</td>
+                            <td>Reduced profit margin</td>
+                            <td>Cap discounts below 40%</td>
+                        </tr>
+                        <tr>
+                            <td>Furniture category underperforms</td>
+                            <td>Inventory inefficiency</td>
+                            <td>Review pricing and supplier deals</td>
+                        </tr>
+                        <tr>
+                            <td>West region leads in profit</td>
+                            <td>High-performing area</td>
+                            <td>Expand regional investment</td>
+                        </tr>
+                        <tr>
+                            <td>Nov–Dec peak sales</td>
+                            <td>Seasonal dependency</td>
+                            <td>Add mid-year promotions</td>
+                        </tr>
+                        <tr>
+                            <td>Slow delivery in Standard Class</td>
+                            <td>Customer dissatisfaction</td>
+                            <td>Optimize shipping logistics</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h2>🧠 Recommendations: Turning Insights into Action</h2>
+                <ol>
+                    <li><strong>Discount Strategy:</strong> Cap discounts and test loyalty programs instead of blanket discounting.</li>
+                    <li><strong>Category Optimization:</strong> Focus on underperformers like Furniture with better pricing models.</li>
+                    <li><strong>Regional Expansion:</strong> Invest more resources in high-profit areas like the West region.</li>
+                    <li><strong>Shipping Improvements:</strong> Use real-time analytics for monitoring delivery performance.</li>
+                    <li><strong>Seasonal Planning:</strong> Introduce off-season campaigns to maintain steady sales flow.</li>
+                </ol>
+
+                <h2>🧩 Conclusion: The Power of Data in Action</h2>
+                <p>This project shows how <strong>data analytics and visualization</strong> can revolutionize business operations. By spotting discount pitfalls and shipping delays, the superstore could boost profitability by 10–15% annually. It's a reminder that in fields like robotics and AI, data isn't just fuel—it's the engine for innovation.</p>
+                <p>Whether you're optimizing a supply chain, programming autonomous vehicles, or analyzing customer behavior, the principles remain the same: <strong>clean your data, explore thoroughly, visualize clearly, and tell a compelling story.</strong></p>
+
+                <h2>📈 Future Work: What's Next?</h2>
+                <ul>
+                    <li><strong>Interactive Dashboard:</strong> Build a Power BI or Tableau dashboard for real-time monitoring.</li>
+                    <li><strong>Predictive Modeling:</strong> Add machine learning models for sales forecasting.</li>
+                    <li><strong>Automation:</strong> Create a pipeline for automated data updates and reporting.</li>
+                    <li><strong>A/B Testing:</strong> Implement discount experiments to validate recommendations.</li>
+                </ul>
+                <p>I'm excited to explore these enhancements—stay tuned for updates!</p>
+
+                <h2>👨‍💻 About the Author</h2>
+                <p><strong>Agampreet Singh</strong> is a B.Tech student in Robotics and AI (expected 2026) at Thapar Institute, with a CGPA of 8.27. Passionate about data analytics, machine learning, and visualization, he blends technology with real-world problem-solving. Active in the Society of Intelligent Systems working on UAVs and USVs, and currently enrolled in ISRO's Agnirva Space Internship Program.</p>
+                <p>Connect with him on <a href="https://www.linkedin.com/in/agampreetsingh" target="_blank">LinkedIn</a> or check out more projects on <a href="https://github.com/Agam8118" target="_blank">GitHub</a>.</p>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="#contact" class="btn btn-primary" onclick="closeModal()">Get In Touch</a>
+                </div>
+            </article>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Animate progress bars
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                setTimeout(() => {
+                    bar.style.width = width + '%';
+                }, 200);
+            });
+        }
+
+        // Trigger animation when skills section is visible
+        const skillsSection = document.getElementById('skills');
+        const skillsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateProgressBars();
+                    skillsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        if (skillsSection) {
+            skillsObserver.observe(skillsSection);
+        }
+
+        const observerOptions = {
+            threshold: 0.3
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBars = entry.target.querySelectorAll('.progress-fill');
+                    progressBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width + '%';
+                        }, 100);
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skills-grid .card').forEach(card => {
+            observer.observe(card);
+        });
+
+        window.addEventListener('scroll', () => {
+            const sections = ['home', 'about', 'education', 'skills', 'projects', 'blogs', 'certifications', 'contact'];
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top <= 100 && rect.bottom >= 100) {
+                        current = section;
+                    }
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '#9ca3af';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = '#22d3ee';
+                }
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = '#111827';
+                navLinks.style.padding = '1rem';
+                navLinks.style.borderTop = '1px solid #374151';
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const hero = document.querySelector('.hero-content');
+            const scrolled = window.pageYOffset;
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                hero.style.opacity = 1 - (scrolled / 500);
+            }
+        });
+
+        document.querySelectorAll('.card, .project-card, .cert-item, .contact-item').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        const animateOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .project-card, .cert-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            animateOnScroll.observe(el);
+        });
+
+        function openModal() {
+            const modal = document.getElementById('blog-modal');
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => lucide.createIcons(), 100);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('blog-modal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        document.getElementById('blog-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'blog-modal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
